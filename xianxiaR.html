@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xianxia Cultivation - Battle Through the Heavens</title>
+    <style>
+        :root {
+            --primary: #0f0c29;
+            --secondary: #302b63;
+            --tertiary: #24243e;
+            --accent: #e94560;
+            --light: #f1f1f1;
+            --gold: #f8c94f;
+            --silver: #c0c0c0;
+            --bronze: #cd7f32;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --dark: #0a0f1c;
+            --card-bg: rgba(20, 25, 40, 0.85);
+            --panel-border: var(--accent);
+            --text-light: var(--light);
+            --text-gold: var(--gold);
+            --text-accent: var(--accent);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--tertiary));
+            color: var(--text-light);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+        
+        .game-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(233, 69, 96, 0.6);
+            border: 2px solid var(--panel-border);
+            position: relative;
+        }
+        
+        .game-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(233, 69, 96, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(248, 201, 79, 0.1) 0%, transparent 20%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary), var(--tertiary));
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(233, 69, 96, 0.2) 0%, transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(248, 201, 79, 0.2) 0%, transparent 30%);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            text-shadow: 0 0 10px rgba(248, 201, 79, 0.8);
+            margin-bottom: 10px;
+            color: var(--text-gold);
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            font-style: italic;
+            color: var(--text-gold);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .game-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .game-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .character-panel {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid var(--panel-border);
+            box-shadow: 0 0 15px rgba(233, 69, 96, 0.3);
+        }
+        
+        .panel-title {
+            color: var(--text-gold);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            border-bottom: 1px solid var(--accent);
+            padding-bottom: 10px;
+            position: relative;
+        }
+        
+        .panel-title::after {
+            content: "";
+            position: absolute;
+            bottom: -1px;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--text-gold), transparent);
+        }
+        
+        .character-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-value {
+            color: var(--text-gold);
+            font-weight: bold;
+        }
+        
+        .progress-container {
+            margin: 15px 0;
+        }
+        
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .progress-bar {
+            height: 25px;
+            background: #1a1a2e;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success), var(--warning));
+            border-radius: 12px;
+            transition: width 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 2px black;
+        }
+        
+        .progress-fill::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.2) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0.2) 75%,
+                transparent 75%
+            );
+            background-size: 20px 20px;
+            animation: progress-shine 2s infinite linear;
+        }
+        
+        @keyframes progress-shine {
+            0% { background-position: 0 0; }
+            100% { background-position: 20px 20px; }
+        }
+        
+        .cultivation-stage {
+            text-align: center;
+            padding: 18px;
+            background: rgba(20, 25, 40, 0.9);
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid var(--text-gold);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cultivation-stage::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--text-gold), var(--accent));
+        }
+        
+        .cultivation-stage h3 {
+            color: var(--text-gold);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .cultivation-stage p {
+            color: #ccc;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        .spiritual-energy {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .energy-bar {
+            flex: 1;
+            height: 28px;
+            background: #1a1a2e;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .energy-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2196f3, #0d47a1);
+            border-radius: 14px;
+            transition: width 0.5s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 0 2px black;
+        }
+        
+        .energy-fill::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.1) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(255, 255, 255, 0.1) 75%,
+                transparent 75%
+            );
+            background-size: 15px 15px;
+            animation: energy-shine 1.5s infinite linear;
+        }
+        
+        @keyframes energy-shine {
+            0% { background-position: 0 0; }
+            100% { background-position: 15px 15px; }
+        }
+        
+        .energy-value {
+            width: 80px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--text-gold);
+            font-size: 1.1rem;
+        }
+        
+        .realm-display {
+            text-align: center;
+            font-size: 1.8rem;
+            margin: 20px 0;
+            color: var(--text-gold);
+            text-shadow: 0 0 10px rgba(248, 201, 79, 0.7);
+            position: relative;
+            padding: 15px;
+            background: rgba(10, 15, 30, 0.6);
+            border-radius: 10px;
+            border: 1px solid var(--accent);
+        }
+        
+        .realm-icon {
+            font-size: 3rem;
+            margin: 10px 0;
+            color: var(--text-gold);
+            text-shadow: 0 0 15px rgba(248, 201, 79, 0.8);
+        }
+        
+        .action-panel {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid var(--panel-border);
+            box-shadow: 0 0 15px rgba(233, 69, 96, 0.3);
+        }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 14px 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(to bottom, var(--tertiary), var(--secondary));
+            color: var(--text-light);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--accent);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            font-size: 1rem;
+        }
+        
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(to bottom, var(--accent), var(--tertiary));
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn.cultivate {
+            background: linear-gradient(to bottom, #2e7d32, #1b5e20);
+        }
+        
+        .btn.explore {
+            background: linear-gradient(to bottom, #1565c0, #0d47a1);
+        }
+        
+        .btn.meditate {
+            background: linear-gradient(to bottom, #6a1b9a, #4527a0);
+        }
+        
+        .btn.fight {
+            background: linear-gradient(to bottom, #d32f2f, #b71c1c);
+        }
+        
+        .btn.special {
+            background: linear-gradient(to bottom, #ff9800, #f57c00);
+        }
+        
+        .btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .log-panel {
+            grid-column: 1 / -1;
+            background: rgba(15, 20, 35, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            height: 280px;
+            overflow-y: auto;
+            border: 1px solid var(--panel-border);
+            margin-top: 10px;
+            box-shadow: 0 0 15px rgba(233, 69, 96, 0.3);
+        }
+        
+        .log-title {
+            color: var(--text-gold);
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+        
+        .log-content {
+            height: calc(100% - 30px);
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .log-entry {
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            position: relative;
+            padding-left: 30px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .log-entry::before {
+            content: "•";
+            position: absolute;
+            left: 10px;
+            top: 10px;
+            color: var(--text-gold);
+            font-size: 1.2rem;
+        }
+        
+        .log-entry.cultivation {
+            border-left: 4px solid var(--success);
+        }
+        
+        .log-entry.event {
+            border-left: 4px solid var(--warning);
+        }
+        
+        .log-entry.fight {
+            border-left: 4px solid var(--danger);
+        }
+        
+        .log-entry.system {
+            border-left: 4px solid var(--accent);
+        }
+        
+        .log-entry.realm {
+            border-left: 4px solid var(--text-gold);
+            font-weight: bold;
+            background: rgba(248, 201, 79, 0.1);
+        }
+        
+        .log-entry.treasure {
+            border-left: 4px solid #9c27b0;
+            background: rgba(156, 39, 176, 0.1);
+        }
+        
+        .log-entry.disciple {
+            border-left: 4px solid #00bcd4;
+            background: rgba(0, 188, 212, 0.1);
+        }
+        
+        .realm-progress {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 5px;
+            position: relative;
+        }
+        
+        .realm-progress::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.2);
+            z-index: 1;
+        }
+        
+        .realm-step {
+            flex: 1;
+            text-align: center;
+            padding: 12px 5px;
+            background: rgba(30, 30, 50, 0.7);
+            border-radius: 5px;
+            font-size: 0.85rem;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            min-width: 0;
+            word-break: break-word;
+        }
+        
+        .realm-step.current {
+            background: rgba(233, 69, 96, 0.4);
+            border: 1px solid var(--text-gold);
+            font-weight: bold;
+            color: var(--text-gold);
+            transform: scale(1.05);
+            z-index: 3;
+        }
+        
+        .realm-step.unlocked {
+            background: rgba(40, 40, 60, 0.7);
+        }
+        
+        .realm-step.locked {
+            background: rgba(20, 20, 30, 0.7);
+            color: #666;
+        }
+        
+        .realm-step::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--text-gold);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 18px 25px;
+            background: rgba(46, 125, 50, 0.95);
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            transform: translateX(200%);
+            transition: transform 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            border: 1px solid var(--text-gold);
+            max-width: 350px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .cultivation-tips {
+            margin-top: 20px;
+            padding: 18px;
+            background: rgba(20, 25, 40, 0.7);
+            border-radius: 8px;
+            border-left: 4px solid var(--text-gold);
+        }
+        
+        .cultivation-tips h4 {
+            color: var(--text-gold);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .cultivation-tips h4::before {
+            content: "⚔️";
+        }
+        
+        .cultivation-tips p {
+            line-height: 1.6;
+        }
+        
+        .realm-info {
+            margin-top: 20px;
+            padding: 18px;
+            background: rgba(20, 25, 40, 0.7);
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+        }
+        
+        .realm-info h4 {
+            color: var(--text-gold);
+            margin-bottom: 12px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        .realm-info p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: rgba(20, 25, 40, 0.7);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid var(--accent);
+        }
+        
+        .stat-card h4 {
+            color: var(--text-gold);
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+        
+        .stat-value-large {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-gold);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--tertiary);
+            margin-top: 20px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .btn-control {
+            padding: 8px 15px;
+            background: rgba(20, 25, 40, 0.7);
+            border: 1px solid var(--accent);
+            color: var(--text-light);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-control:hover {
+            background: var(--accent);
+        }
+        
+        .inventory {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(20, 25, 40, 0.7);
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+        }
+        
+        .inventory h4 {
+            color: var(--text-gold);
+            margin-bottom: 12px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        .items-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+        }
+        
+        .item {
+            background: rgba(30, 30, 50, 0.7);
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid var(--tertiary);
+            transition: all 0.3s;
+        }
+        
+        .item:hover {
+            transform: translateY(-3px);
+            border-color: var(--text-gold);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .item-icon {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .item-name {
+            font-size: 0.85rem;
+            color: var(--text-gold);
+        }
+        
+        .item-count {
+            font-size: 0.8rem;
+            color: #ccc;
+        }
+        
+        .sect-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(20, 25, 40, 0.7);
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+        }
+        
+        .sect-info h4 {
+            color: var(--text-gold);
+            margin-bottom: 12px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        .sect-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .sect-stat {
+            background: rgba(30, 30, 50, 0.7);
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .sect-stat h5 {
+            color: var(--text-gold);
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .sect-stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-gold);
+        }
+        
+        .disciples {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(20, 25, 40, 0.7);
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+        }
+        
+        .disciples h4 {
+            color: var(--text-gold);
+            margin-bottom: 12px;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        
+        .disciple-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+        }
+        
+        .disciple {
+            background: rgba(30, 30, 50, 0.7);
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .disciple-name {
+            color: var(--text-gold);
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .disciple-realm {
+            font-size: 0.8rem;
+            color: #ccc;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .game-content {
+                padding: 15px;
+            }
+            
+            .action-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .notification {
+                max-width: calc(100% - 40px);
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .action-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .realm-step {
+                font-size: 0.7rem;
+                padding: 8px 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>Xianxia Cultivation - Battle Through the Heavens</h1>
+            <div class="subtitle">Journey to the Ultimate Realm of Immortality</div>
+        </header>
+        
+        <div class="game-content">
+            <div class="character-panel">
+                <h2 class="panel-title">Cultivator Profile</h2>
+                
+                <div class="character-info">
+                    <div class="stat">
+                        <span>Name:</span>
+                        <span class="stat-value">Ling Xiao</span>
+                    </div>
+                    <div class="stat">
+                        <span>Age:</span>
+                        <span class="stat-value">23</span>
+                    </div>
+                    <div class="stat">
+                        <span>Current Realm:</span>
+                        <span class="stat-value" id="current-realm">Qi Condensation</span>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Cultivation Progress</span>
+                            <span id="current-stage">Stage 3</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="cultivation-progress" style="width: 45%">
+                                45%
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="spiritual-energy">
+                        <div class="energy-bar">
+                            <div class="energy-fill" id="spiritual-energy" style="width: 75%">
+                                75%
+                            </div>
+                        </div>
+                        <div class="energy-value">1250/1500</div>
+                    </div>
+                    
+                    <div class="cultivation-stage">
+                        <h3 id="realm-title">Qi Condensation Realm</h3>
+                        <p id="realm-description">Condensing Qi to strengthen the body and soul</p>
+                    </div>
+                    
+                    <div class="realm-progress" id="realm-progress">
+                        <!-- Realm steps will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h4>Constitution</h4>
+                            <div class="stat-value-large">85</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Spirit</h4>
+                            <div class="stat-value-large">78</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Energy</h4>
+                            <div class="stat-value-large">92</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Combat</h4>
+                            <div class="stat-value-large">70</div>
+                        </div>
+                    </div>
+                    
+                    <div class="controls">
+                        <button class="btn-control" id="save-btn">Save Game</button>
+                        <button class="btn-control" id="load-btn">Load Game</button>
+                        <button class="btn-control" id="reset-btn">Reset</button>
+                    </div>
+                    
+                    <div class="inventory">
+                        <h4>Inventory</h4>
+                        <div class="items-container" id="items-container">
+                            <!-- Items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="sect-info">
+                        <h4>Cloud Sect</h4>
+                        <div class="sect-stats">
+                            <div class="sect-stat">
+                                <h5>Power</h5>
+                                <div class="sect-stat-value">4,200</div>
+                            </div>
+                            <div class="sect-stat">
+                                <h5>Members</h5>
+                                <div class="sect-stat-value">247</div>
+                            </div>
+                            <div class="sect-stat">
+                                <h5>Resources</h5>
+                                <div class="sect-stat-value">1,850</div>
+                            </div>
+                            <div class="sect-stat">
+                                <h5>Rank</h5>
+                                <div class="sect-stat-value">Tier 3</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="disciples">
+                        <h4>Disciples</h4>
+                        <div class="disciple-list" id="disciple-list">
+                            <!-- Disciples will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-panel">
+                <h2 class="panel-title">Cultivation Actions</h2>
+                
+                <div class="action-buttons">
+                    <button class="btn cultivate" id="cultivate-btn">Cultivate</button>
+                    <button class="btn meditate" id="meditate-btn">Meditate</button>
+                    <button class="btn explore" id="explore-btn">Explore</button>
+                    <button class="btn fight" id="fight-btn">Fight Monsters</button>
+                    <button class="btn special" id="talisman-btn">Use Talisman</button>
+                    <button class="btn special" id="pill-btn">Use Pill</button>
+                    <button class="btn explore" id="train-btn">Train Disciples</button>
+                    <button class="btn special" id="secretes-btn">Study Secret Arts</button>
+                </div>
+                
+                <div class="realm-display">
+                    <div class="realm-icon">⚔️</div>
+                    <div id="realm-display-text">Qi Condensation Stage 3</div>
+                </div>
+                
+                <div class="realm-info">
+                    <h4>Current Realm Information</h4>
+                    <p id="realm-info-text">The Qi Condensation Realm is the first major stage in cultivation. Cultivators learn to condense Qi in their dantian and form a foundation for further advancement.</p>
+                </div>
+                
+                <div class="cultivation-tips">
+                    <h4>Tips for Cultivation</h4>
+                    <p id="cultivation-tip">Focus on meditation to increase spiritual energy. Higher spiritual energy allows for faster cultivation.</p>
+                </div>
+            </div>
+            
+            <div class="log-panel">
+                <h3 class="log-title">Cultivation Log</h3>
+                <div class="log-content" id="log-content">
+                    <div class="log-entry system">Welcome to the cultivation world, young Ling Xiao!</div>
+                    <div class="log-entry cultivation">You begin your journey in the Qi Condensation Realm.</div>
+                    <div class="log-entry event">You found a spiritual herb that increases cultivation speed.</div>
+                    <div class="log-entry cultivation">You successfully condensed more Qi in your dantian.</div>
+                    <div class="log-entry system">Your spiritual energy is at 75% capacity.</div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Xianxia Cultivation Game | Battle Through the Heavens | Journey to Immortality</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification">Cultivation increased by 5%!</div>
+
+    <script>
+        // Complete Battle Through the Heavens cultivation hierarchy
+        const cultivationHierarchy = [
+            {
+                name: "Qi Condensation",
+                stages: 9,
+                description: "Condensing Qi to strengthen the body and soul",
+                info: "The Qi Condensation Realm is the first major stage in cultivation. Cultivators learn to condense Qi in their dantian and form a foundation for further advancement."
+            },
+            {
+                name: "Foundation Establishment",
+                stages: 9,
+                description: "Establishing a solid foundation for cultivation",
+                info: "In this realm, cultivators establish a firm foundation for their cultivation path. The quality of this foundation determines future potential."
+            },
+            {
+                name: "Core Formation",
+                stages: 9,
+                description: "Forming a core of spiritual energy",
+                info: "Cultivators form a core of spiritual energy, which serves as the center of their power. This core stores and channels spiritual energy."
+            },
+            {
+                name: "Nascent Soul",
+                stages: 9,
+                description: "Forming a nascent soul within the body",
+                info: "At this stage, cultivators form a nascent soul, a spiritual body that allows for greater control over spiritual energy and abilities."
+            },
+            {
+                name: "Soul Transformation",
+                stages: 9,
+                description: "Transforming the soul to a higher state",
+                info: "The soul undergoes a transformation, becoming more powerful and capable of advanced techniques."
+            },
+            {
+                name: "Emanation",
+                stages: 9,
+                description: "Emanating spiritual power beyond the body",
+                info: "Cultivators can emanate their spiritual power beyond their physical form, affecting the environment and opponents."
+            },
+            {
+                name: "Divine Transformation",
+                stages: 9,
+                description: "Transforming the body to a divine state",
+                info: "The body undergoes a divine transformation, becoming nearly immortal and incredibly powerful."
+            },
+            {
+                name: "Great Circle",
+                stages: 9,
+                description: "Achieving the pinnacle of mortal cultivation",
+                info: "The Great Circle represents the pinnacle of mortal cultivation, where the cultivator's power approaches that of the heavens."
+            },
+            {
+                name: "Immortal",
+                stages: 9,
+                description: "Transcending mortality to become immortal",
+                info: "The ultimate goal of cultivation - transcending mortality to become an immortal being with eternal life and immense power."
+            }
+        ];
+
+        // Game state
+        const gameState = {
+            name: "Ling Xiao",
+            age: 23,
+            realmIndex: 0, // Current realm index
+            stage: 3, // Current stage in realm (1-9)
+            cultivationProgress: 45, // Progress in current stage (0-100)
+            maxCultivation: 100,
+            spiritualEnergy: 1250,
+            maxSpiritualEnergy: 1500,
+            constitution: 85,
+            spirit: 78,
+            energy: 92,
+            combat: 70,
+            sect: {
+                name: "Cloud Sect",
+                power: 4200,
+                members: 247,
+                resources: 1850,
+                rank: "Tier 3"
+            },
+            inventory: [
+                { name: "Spiritual Herb", icon: "🌿", count: 12 },
+                { name: "Cultivation Pill", icon: "💊", count: 8 },
+                { name: "Talisman", icon: "📜", count: 5 },
+                { name: "Spirit Stone", icon: "💎", count: 25 },
+                { name: "Mystic Sword", icon: "⚔️", count: 1 },
+                { name: "Potion of Strength", icon: "🧪", count: 3 }
+            ],
+            disciples: [
+                { name: "Zhang Wei", realm: "Foundation Establishment", stage: 5, loyalty: 85 },
+                { name: "Li Mei", realm: "Qi Condensation", stage: 7, loyalty: 92 },
+                { name: "Wang Tao", realm: "Qi Condensation", stage: 4, loyalty: 70 }
+            ],
+            log: [
+                {type: "system", message: "Welcome to the cultivation world, young Ling Xiao!"},
+                {type: "cultivation", message: "You begin your journey in the Qi Condensation Realm."},
+                {type: "event", message: "You found a spiritual herb that increases cultivation speed."},
+                {type: "cultivation", message: "You successfully condensed more Qi in your dantian."},
+                {type: "system", message: "Your spiritual energy is at 75% capacity."}
+            ]
+        };
+
+        // DOM Elements
+        const cultivationProgress = document.getElementById('cultivation-progress');
+        const spiritualEnergy = document.getElementById('spiritual-energy');
+        const logContent = document.getElementById('log-content');
+        const notification = document.getElementById('notification');
+        const cultivateBtn = document.getElementById('cultivate-btn');
+        const meditateBtn = document.getElementById('meditate-btn');
+        const exploreBtn = document.getElementById('explore-btn');
+        const fightBtn = document.getElementById('fight-btn');
+        const talismanBtn = document.getElementById('talisman-btn');
+        const pillBtn = document.getElementById('pill-btn');
+        const trainBtn = document.getElementById('train-btn');
+        const secretesBtn = document.getElementById('secretes-btn');
+        const currentRealm = document.getElementById('current-realm');
+        const currentStage = document.getElementById('current-stage');
+        const realmTitle = document.getElementById('realm-title');
+        const realmDescription = document.getElementById('realm-description');
+        const realmDisplayText = document.getElementById('realm-display-text');
+        const realmInfoText = document.getElementById('realm-info-text');
+        const realmProgress = document.getElementById('realm-progress');
+        const cultivationTip = document.getElementById('cultivation-tip');
+        const saveBtn = document.getElementById('save-btn');
+        const loadBtn = document.getElementById('load-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const itemsContainer = document.getElementById('items-container');
+        const discipleList = document.getElementById('disciple-list');
+
+        // Initialize the realm progress display
+        function initRealmProgress() {
+            realmProgress.innerHTML = '';
+            cultivationHierarchy.forEach((realm, index) => {
+                const step = document.createElement('div');
+                step.className = 'realm-step';
+                step.textContent = realm.name;
+                
+                if (index < gameState.realmIndex) {
+                    step.classList.add('unlocked');
+                } else if (index === gameState.realmIndex) {
+                    step.classList.add('current');
+                } else {
+                    step.classList.add('locked');
+                }
+                
+                realmProgress.appendChild(step);
+            });
+        }
+
+        // Initialize inventory display
+        function initInventory() {
+            itemsContainer.innerHTML = '';
+            gameState.inventory.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'item';
+                itemElement.innerHTML = `
+                    <div class="item-icon">${item.icon}</div>
+                    <div class="item-name">${item.name}</div>
+                    <div class="item-count">x${item.count}</div>
+                `;
+                itemsContainer.appendChild(itemElement);
+            });
+        }
+
+        // Initialize disciples display
+        function initDisciples() {
+            discipleList.innerHTML = '';
+            gameState.disciples.forEach(disciple => {
+                const discipleElement = document.createElement('div');
+                discipleElement.className = 'disciple';
+                discipleElement.innerHTML = `
+                    <div class="disciple-name">${disciple.name}</div>
+                    <div class="disciple-realm">${disciple.realm} Stage ${disciple.stage}</div>
+                `;
+                discipleList.appendChild(discipleElement);
+            });
+        }
+
+        // Update UI based on game state
+        function updateUI() {
+            // Update current realm and stage
+            currentRealm.textContent = cultivationHierarchy[gameState.realmIndex].name;
+            currentStage.textContent = `Stage ${gameState.stage}`;
+            realmTitle.textContent = `${cultivationHierarchy[gameState.realmIndex].name} Realm`;
+            realmDescription.textContent = cultivationHierarchy[gameState.realmIndex].description;
+            realmDisplayText.textContent = `${cultivationHierarchy[gameState.realmIndex].name} Stage ${gameState.stage}`;
+            realmInfoText.textContent = cultivationHierarchy[gameState.realmIndex].info;
+            
+            // Update cultivation progress bar
+            const progressPercent = Math.min(100, gameState.cultivationProgress);
+            cultivationProgress.style.width = `${progressPercent}%`;
+            cultivationProgress.textContent = `${progressPercent}%`;
+            
+            // Update spiritual energy bar
+            const energyPercent = Math.min(100, Math.floor((gameState.spiritualEnergy / gameState.maxSpiritualEnergy) * 100));
+            spiritualEnergy.style.width = `${energyPercent}%`;
+            spiritualEnergy.textContent = `${energyPercent}%`;
+            
+            // Update log
+            logContent.innerHTML = '';
+            gameState.log.forEach(entry => {
+                const logEntry = document.createElement('div');
+                logEntry.className = `log-entry ${entry.type}`;
+                logEntry.textContent = entry.message;
+                logContent.appendChild(logEntry);
+            });
+            
+            // Scroll to bottom of log
+            logContent.scrollTop = logContent.scrollHeight;
+            
+            // Update realm progress display
+            initRealmProgress();
+            
+            // Update inventory
+            initInventory();
+            
+            // Update disciples
+            initDisciples();
+            
+            // Disable buttons if not enough energy
+            cultivateBtn.disabled = gameState.spiritualEnergy < 100;
+            fightBtn.disabled = gameState.spiritualEnergy < 200;
+            trainBtn.disabled = gameState.spiritualEnergy < 150;
+            
+            // Update button classes for disabled state
+            cultivateBtn.classList.toggle('disabled', gameState.spiritualEnergy < 100);
+            fightBtn.classList.toggle('disabled', gameState.spiritualEnergy < 200);
+            trainBtn.classList.toggle('disabled', gameState.spiritualEnergy < 150);
+        }
+
+        // Add log entry
+        function addLogEntry(type, message) {
+            gameState.log.push({type, message});
+            if (gameState.log.length > 20) {
+                gameState.log.shift();
+            }
+            updateUI();
+        }
+
+        // Show notification
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Cultivation action
+        function cultivate() {
+            if (gameState.spiritualEnergy < 100) {
+                addLogEntry('event', 'Not enough spiritual energy to cultivate. Meditate first.');
+                return;
+            }
+            
+            const progressGain = Math.floor(Math.random() * 5) + 2;
+            gameState.cultivationProgress += progressGain;
+            gameState.spiritualEnergy -= 100;
+            
+            if (gameState.cultivationProgress >= gameState.maxCultivation) {
+                gameState.cultivationProgress = 0;
+                gameState.stage++;
+                
+                if (gameState.stage > cultivationHierarchy[gameState.realmIndex].stages) {
+                    gameState.stage = 1;
+                    gameState.realmIndex++;
+                    
+                    if (gameState.realmIndex >= cultivationHierarchy.length) {
+                        gameState.realmIndex = cultivationHierarchy.length - 1;
+                        gameState.stage = 9;
+                        addLogEntry('realm', `Congratulations! You have reached the pinnacle of cultivation as an Immortal!`);
+                    } else {
+                        addLogEntry('realm', `Congratulations! You've reached the ${cultivationHierarchy[gameState.realmIndex].name} Realm!`);
+                    }
+                } else {
+                    addLogEntry('cultivation', `Stage increased to ${gameState.stage} in ${cultivationHierarchy[gameState.realmIndex].name} Realm!`);
+                }
+            } else {
+                addLogEntry('cultivation', `Cultivation increased by ${progressGain}%`);
+            }
+            
+            showNotification(`Cultivation increased by ${progressGain}%!`);
+            updateUI();
+        }
+
+        // Meditation action
+        function meditate() {
+            const energyGain = Math.floor(Math.random() * 150) + 100;
+            gameState.spiritualEnergy = Math.min(gameState.spiritualEnergy + energyGain, gameState.maxSpiritualEnergy);
+            addLogEntry('event', `Meditated peacefully and gained ${energyGain} spiritual energy.`);
+            showNotification(`Gained ${energyGain} spiritual energy!`);
+            updateUI();
+        }
+
+        // Exploration action
+        function explore() {
+            const outcomes = [
+                "Found a spiritual herb that increases cultivation speed",
+                "Discovered a hidden cultivation technique",
+                "Met a fellow cultivator who shared knowledge",
+                "Encountered a dangerous spirit beast",
+                "Found a treasure chest with cultivation resources",
+                "Discovered an ancient cultivation manual",
+                "Found a spirit stone that boosts spiritual energy",
+                "Met a mysterious elder who gave you advice"
+            ];
+            
+            const outcome = outcomes[Math.floor(Math.random() * outcomes.length)];
+            addLogEntry('event', outcome);
+            
+            if (outcome.includes("spirit beast")) {
+                addLogEntry('fight', "You barely escaped the spirit beast! Be more careful next time.");
+                gameState.spiritualEnergy = Math.max(0, gameState.spiritualEnergy - 50);
+            } else {
+                addLogEntry('cultivation', "Your exploration yielded valuable resources for cultivation.");
+                
+                // Randomly find items during exploration
+                const items = [
+                    { name: "Spiritual Herb", icon: "🌿", count: 1 },
+                    { name: "Cultivation Pill", icon: "💊", count: 1 },
+                    { name: "Talisman", icon: "📜", count: 1 },
+                    { name: "Spirit Stone", icon: "💎", count: 1 },
+                    { name: "Potion of Strength", icon: "🧪", count: 1 }
+                ];
+                
+                const foundItem = items[Math.floor(Math.random() * items.length)];
+                const inventoryItem = gameState.inventory.find(item => item.name === foundItem.name);
+                
+                if (inventoryItem) {
+                    inventoryItem.count += foundItem.count;
+                } else {
+                    gameState.inventory.push({
+                        name: foundItem.name,
+                        icon: foundItem.icon,
+                        count: foundItem.count
+                    });
+                }
+                
+                addLogEntry('treasure', `Found ${foundItem.count} ${foundItem.name}!`);
+            }
+            
+            showNotification("Exploration completed!");
+            updateUI();
+        }
+
+        // Fighting action
+        function fight() {
+            if (gameState.spiritualEnergy < 200) {
+                addLogEntry('event', 'Not enough spiritual energy to fight. Meditate first.');
+                return;
+            }
+            
+            gameState.spiritualEnergy -= 200;
+            
+            const outcomes = [
+                {win: true, message: "Defeated a low-level spirit beast! Gained valuable experience."},
+                {win: true, message: "Overcame a powerful monster! Your combat skills improved."},
+                {win: false, message: "Fought bravely but was defeated by a strong spirit beast. Recovering..."}
+            ];
+            
+            const outcome = outcomes[Math.floor(Math.random() * outcomes.length)];
+            
+            if (outcome.win) {
+                const progressGain = Math.floor(Math.random() * 8) + 3;
+                gameState.cultivationProgress += progressGain;
+                gameState.combat = Math.min(100, gameState.combat + 1);
+                addLogEntry('fight', outcome.message);
+                showNotification(`Victory! Cultivation increased by ${progressGain}%`);
+            } else {
+                gameState.spiritualEnergy = Math.max(0, gameState.spiritualEnergy - 100);
+                addLogEntry('fight', outcome.message);
+                showNotification("Defeat! Recovering spiritual energy...");
+            }
+            
+            updateUI();
+        }
+
+        // Use talisman action
+        function useTalisman() {
+            const talisman = gameState.inventory.find(item => item.name === "Talisman");
+            if (!talisman || talisman.count < 1) {
+                addLogEntry('event', 'You have no talismans left!');
+                return;
+            }
+            
+            talisman.count--;
+            const progressGain = Math.floor(Math.random() * 10) + 5;
+            gameState.cultivationProgress += progressGain;
+            addLogEntry('cultivation', `Used a talisman to boost cultivation by ${progressGain}%`);
+            showNotification(`Talisman boosted cultivation by ${progressGain}%!`);
+            updateUI();
+        }
+
+        // Use pill action
+        function usePill() {
+            const pill = gameState.inventory.find(item => item.name === "Cultivation Pill");
+            if (!pill || pill.count < 1) {
+                addLogEntry('event', 'You have no cultivation pills left!');
+                return;
+            }
+            
+            pill.count--;
+            const energyGain = 300;
+            gameState.spiritualEnergy = Math.min(gameState.spiritualEnergy + energyGain, gameState.maxSpiritualEnergy);
+            addLogEntry('event', `Used a cultivation pill to restore ${energyGain} spiritual energy.`);
+            showNotification(`Pill restored ${energyGain} spiritual energy!`);
+            updateUI();
+        }
+
+        // Train disciples action
+        function trainDisciples() {
+            if (gameState.spiritualEnergy < 150) {
+                addLogEntry('event', 'Not enough spiritual energy to train disciples. Meditate first.');
+                return;
+            }
+            
+            gameState.spiritualEnergy -= 150;
+            
+            // Randomly improve a disciple
+            const disciple = gameState.disciples[Math.floor(Math.random() * gameState.disciples.length)];
+            const improvement = Math.floor(Math.random() * 3) + 1;
+            
+            if (disciple.stage + improvement > cultivationHierarchy.findIndex(r => r.name === disciple.realm) + 1) {
+                // Move to next realm
+                const realmIndex = cultivationHierarchy.findIndex(r => r.name === disciple.realm);
+                if (realmIndex < cultivationHierarchy.length - 1) {
+                    disciple.realm = cultivationHierarchy[realmIndex + 1].name;
+                    disciple.stage = 1;
+                    addLogEntry('disciple', `${disciple.name} advanced to ${disciple.realm} Realm!`);
+                } else {
+                    disciple.stage = 9;
+                    addLogEntry('disciple', `${disciple.name} reached the pinnacle of cultivation!`);
+                }
+            } else {
+                disciple.stage += improvement;
+                addLogEntry('disciple', `${disciple.name} advanced to stage ${disciple.stage} in ${disciple.realm}!`);
+            }
+            
+            // Increase loyalty
+            disciple.loyalty = Math.min(100, disciple.loyalty + 5);
+            
+            showNotification("Disciples trained successfully!");
+            updateUI();
+        }
+
+        // Study secret arts action
+        function studySecretArts() {
+            if (gameState.spiritualEnergy < 250) {
+                addLogEntry('event', 'Not enough spiritual energy to study secret arts. Meditate first.');
+                return;
+            }
+            
+            gameState.spiritualEnergy -= 250;
+            
+            // Randomly improve stats
+            const stat = ['constitution', 'spirit', 'energy', 'combat'][Math.floor(Math.random() * 4)];
+            gameState[stat] = Math.min(100, gameState[stat] + 2);
+            
+            addLogEntry('cultivation', `Studied secret arts and improved ${stat} by 2 points!`);
+            showNotification(`Studied secret arts! ${stat} increased by 2.`);
+            updateUI();
+        }
+
+        // Save game to localStorage
+        function saveGame() {
+            localStorage.setItem('cultivationGame', JSON.stringify(gameState));
+            showNotification("Game saved successfully!");
+        }
+
+        // Load game from localStorage
+        function loadGame() {
+            const savedGame = localStorage.getItem('cultivationGame');
+            if (savedGame) {
+                try {
+                    const parsed = JSON.parse(savedGame);
+                    Object.assign(gameState, parsed);
+                    updateUI();
+                    showNotification("Game loaded successfully!");
+                } catch (e) {
+                    showNotification("Error loading game. Starting fresh.");
+                }
+            } else {
+                showNotification("No saved game found.");
+            }
+        }
+
+        // Reset game
+        function resetGame() {
+            if (confirm("Are you sure you want to reset your progress? This cannot be undone.")) {
+                // Reset to initial state
+                Object.assign(gameState, {
+                    name: "Ling Xiao",
+                    age: 23,
+                    realmIndex: 0,
+                    stage: 3,
+                    cultivationProgress: 45,
+                    maxCultivation: 100,
+                    spiritualEnergy: 1250,
+                    maxSpiritualEnergy: 1500,
+                    constitution: 85,
+                    spirit: 78,
+                    energy: 92,
+                    combat: 70,
+                    sect: {
+                        name: "Cloud Sect",
+                        power: 4200,
+                        members: 247,
+                        resources: 1850,
+                        rank: "Tier 3"
+                    },
+                    inventory: [
+                        { name: "Spiritual Herb", icon: "🌿", count: 12 },
+                        { name: "Cultivation Pill", icon: "💊", count: 8 },
+                        { name: "Talisman", icon: "📜", count: 5 },
+                        { name: "Spirit Stone", icon: "💎", count: 25 },
+                        { name: "Mystic Sword", icon: "⚔️", count: 1 },
+                        { name: "Potion of Strength", icon: "🧪", count: 3 }
+                    ],
+                    disciples: [
+                        { name: "Zhang Wei", realm: "Foundation Establishment", stage: 5, loyalty: 85 },
+                        { name: "Li Mei", realm: "Qi Condensation", stage: 7, loyalty: 92 },
+                        { name: "Wang Tao", realm: "Qi Condensation", stage: 4, loyalty: 70 }
+                    ],
+                    log: [
+                        {type: "system", message: "Welcome to the cultivation world, young Ling Xiao!"},
+                        {type: "cultivation", message: "You begin your journey in the Qi Condensation Realm."},
+                        {type: "event", message: "You found a spiritual herb that increases cultivation speed."},
+                        {type: "cultivation", message: "You successfully condensed more Qi in your dantian."},
+                        {type: "system", message: "Your spiritual energy is at 75% capacity."}
+                    ]
+                });
+                
+                updateUI();
+                showNotification("Game has been reset!");
+            }
+        }
+
+        // Event listeners
+        cultivateBtn.addEventListener('click', cultivate);
+        meditateBtn.addEventListener('click', meditate);
+        exploreBtn.addEventListener('click', explore);
+        fightBtn.addEventListener('click', fight);
+        talismanBtn.addEventListener('click', useTalisman);
+        pillBtn.addEventListener('click', usePill);
+        trainBtn.addEventListener('click', trainDisciples);
+        secretesBtn.addEventListener('click', studySecretArts);
+        saveBtn.addEventListener('click', saveGame);
+        loadBtn.addEventListener('click', loadGame);
+        resetBtn.addEventListener('click', resetGame);
+
+        // Initialize the game
+        initRealmProgress();
+        initInventory();
+        initDisciples();
+        updateUI();
+
+        // Auto-save game state to localStorage every 30 seconds
+        setInterval(() => {
+            localStorage.setItem('cultivationGame', JSON.stringify(gameState));
+        }, 30000);
+
+        // Load game state from localStorage if available
+        window.addEventListener('load', () => {
+            const savedGame = localStorage.getItem('cultivationGame');
+            if (savedGame) {
+                try {
+                    const parsed = JSON.parse(savedGame);
+                    Object.assign(gameState, parsed);
+                    updateUI();
+                } catch (e) {
+                    console.error("Error loading game:", e);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
